@@ -13,6 +13,7 @@
 
 namespace App\Models{
 /**
+ * @property-read \App\Models\User|null $user
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo query()
@@ -32,6 +33,8 @@ namespace App\Models{
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \Illuminate\Notifications\DatabaseNotificationCollection<int, \Illuminate\Notifications\DatabaseNotification> $notifications
  * @property-read int|null $notifications_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Todo> $todos
+ * @property-read int|null $todos_count
  * @method static \Database\Factories\UserFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User newQuery()

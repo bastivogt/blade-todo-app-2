@@ -11,10 +11,12 @@
     <title>{{ config('app.name', '') }} - @isset($title){{ $title }}@endisset</title>
 </head>
 <body>
-
+    <x-flash-message />
+    <x-nav-bar />
     <div class="container mx-auto py-16 px-4">
         {{ $slot }}
     </div>
+
     @isset($scripts)
         {{ $scripts }}
     @endisset

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class AuthController extends Controller
 {
@@ -14,21 +16,52 @@ class AuthController extends Controller
 
     public function showRegisterForm()
     {
+        // Handle showing the registration form
         return view('auth.register');
     }   
 
     public function login(Request $request)
     {
-        // Handle login logic here
+        $validated = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string',
+        ]); 
+
+        if (Auth::attempt($validated)) {
+            $request->session()->regenerate();
+            return redirect()->intended(route('todos.index'))->with('success', 'Logged in successfully.');
+        }
+
+        return back()->withErrors([
+            'email' => 'The provided credentials do not match our records.',
+        ])->onlyInput('email');
     }
 
     public function register(Request $request)
     {
-        // Handle registration logic here
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|confirmed|min:8',
+        ]);
+
+        $user = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => bcrypt($validated['password']),
+        ]);
+
+        return redirect()->route('login.form')->with('success', 'Registered successfully.');
+
+        //Auth::login($user);
+        //return redirect()->route('todos.index')->with('success', 'Registered successfully.');
     }
 
     public function logout(Request $request)
     {
-        // Handle logout logic here
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('login.form')->with('success', 'Logged out successfully.');
     }
 }
