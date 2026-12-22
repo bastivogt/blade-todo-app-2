@@ -12,7 +12,7 @@
 </head>
 <body>
     <x-flash-message />
-    <x-nav-bar />
+    <x-nav-bar title="{{ config('app.name', '') }}" />
     <div class="container mx-auto py-16 px-4">
         {{ $slot }}
     </div>

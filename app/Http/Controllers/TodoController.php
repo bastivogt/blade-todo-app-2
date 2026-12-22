@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreTodoRequest;
+use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\UpdateTodoRequest;
 use App\Models\Todo;
 
@@ -13,7 +14,8 @@ class TodoController extends Controller
      */
     public function index()
     {
-        return view('todos.index');
+        $todos = Auth::user()->todos()->orderBy('completed', 'asc')->orderBy('created_at', 'desc')->get();
+        return view('todos.index', compact('todos'));
     }
 
     /**
@@ -21,7 +23,7 @@ class TodoController extends Controller
      */
     public function create()
     {
-        //
+        return view('todos.create');
     }
 
     /**
@@ -29,7 +31,8 @@ class TodoController extends Controller
      */
     public function store(StoreTodoRequest $request)
     {
-        //
+        Auth::user()->todos()->create($request->validated());
+        return redirect()->route('todos.index')->with('success', 'Todo created successfully.')->withInput($request->validated());
     }
 
     /**
@@ -37,7 +40,7 @@ class TodoController extends Controller
      */
     public function show(Todo $todo)
     {
-        //
+        return view('todos.show', compact('todo'));
     }
 
     /**
@@ -45,7 +48,7 @@ class TodoController extends Controller
      */
     public function edit(Todo $todo)
     {
-        //
+        return view('todos.update', compact('todo'));
     }
 
     /**
@@ -53,7 +56,8 @@ class TodoController extends Controller
      */
     public function update(UpdateTodoRequest $request, Todo $todo)
     {
-        //
+        $todo->update($request->validated());
+        return redirect()->route('todos.index')->with('success', 'Todo updated successfully.');
     }
 
     /**
@@ -61,6 +65,14 @@ class TodoController extends Controller
      */
     public function destroy(Todo $todo)
     {
-        //
+        $todo->delete();
+        return redirect()->route('todos.index')->with('success', 'Todo deleted successfully.');
+    }
+
+
+    public function toggleCompleted(Todo $todo)
+    {
+        Auth::user()->todos()->where('id', $todo->id)->update(['completed' => !$todo->completed]);
+        return back()->with('success', 'Todo status updated successfully.');
     }
 }

@@ -1,6 +1,9 @@
+@props([
+    'title' => ''
+])
 <div class="navbar bg-base-300 shadow-sm">
   <div class="flex-1">
-    <a class="btn btn-ghost text-xl" href="{{ route('todos.index') }}" wire:navigate>daisyUI</a>
+    <a class="btn btn-ghost text-xl" href="{{ route('todos.index') }}">{{ $title }}</a>
   </div>
   <div class="flex-none">
     <ul class="menu menu-horizontal px-1">

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Todo extends Model
 {
@@ -19,6 +20,16 @@ class Todo extends Model
             'completed' => 'boolean',
         ];
     }
+
+
+    public function shortDescription($limit = 50): string
+    {
+        if ($limit === false) {
+            return $this->description;
+        }
+        return Str::limit($this->description, $limit);
+    }
+
 
     public function user()
     {

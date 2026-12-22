@@ -9,28 +9,28 @@
                 <label for="name">Name</label>
                 <input class="input w-full @error('name') border-red-500 @enderror" type="text" name="name" id="name" required value="{{ old('name', '') }}">
                 @error('name')
-                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
                 @enderror
             </div>
             <div class="mb-4">
                 <label for="email">Email</label>
                 <input class="input w-full @error('email') border-red-500 @enderror" type="email" name="email" id="email" required value="{{ old('email', '') }}">
                 @error('email')
-                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
                 @enderror
             </div>
             <div class="mb-4">
                 <label for="password">Password</label>
                 <input class="input w-full @error('password') border-red-500 @enderror" type="password" name="password" id="password" required>
                 @error('password')
-                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
                 @enderror
             </div>
             <div class="mb-4">
                 <label for="password_confirmation">Confirm Password</label>
                 <input class="input w-full @error('password_confirmation') border-red-500 @enderror" type="password" name="password_confirmation" id="password_confirmation" required>
                 @error('password_confirmation')
-                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
                 @enderror
             </div>
             <button class="btn btn-primary" type="submit">Register</button>
