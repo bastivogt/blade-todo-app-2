@@ -34,7 +34,7 @@ class AuthController extends Controller
 
         return back()->withErrors([
             'email' => 'The provided credentials do not match our records.',
-        ])->onlyInput('email');
+        ])->onlyInput('email')->with('error', 'Login failed.');
     }
 
     public function register(Request $request)

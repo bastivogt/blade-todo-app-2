@@ -14,10 +14,7 @@
             </div>
             <div class="mb-4">
                 <label for="password">Password</label>
-                <input class="input w-full @error('password') border-red-500 @enderror" type="password" name="password" id="password" required>
-                @error('password')
-                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                @enderror
+                <input class="input w-full" type="password" name="password" id="password" required>
             </div>
             <button class="btn btn-primary" type="submit">Login</button>
         </form>
