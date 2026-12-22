@@ -13,6 +13,15 @@
 
 namespace App\Models{
 /**
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo query()
+ */
+	class Todo extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
  * @property int $id
  * @property string $name
  * @property string $email
