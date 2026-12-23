@@ -13,10 +13,24 @@
 
 namespace App\Models{
 /**
- * @property-read \App\Models\User|null $user
+ * @property int $id
+ * @property int $user_id
+ * @property string $title
+ * @property string|null $description
+ * @property bool $completed
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read \App\Models\User $user
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo whereCompleted($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Todo whereUserId($value)
  */
 	class Todo extends \Eloquent {}
 }

@@ -24,7 +24,7 @@
                 @method('PATCH')
                 <button class="btn {{ $todo->completed ? 'btn-secondary' : 'btn-success' }}" type="submit">{{ $todo->completed ? 'Not Completed' : 'Completed' }}</button>
             </form>
-            <form action="{{ route('todos.destroy', $todo) }}" method="POST" style="display:inline;">
+            <form action="{{ route('todos.destroy', $todo) }}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this todo?');">
                 @csrf
                 @method('DELETE')
                 <button class="btn btn-error" type="submit">Delete</button>
