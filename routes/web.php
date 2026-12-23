@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TodoController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
 
 Route::get('/', function () {
     return redirect()->route('todos.index');
@@ -25,3 +26,11 @@ Route::middleware('auth')->group(function () {
     Route::get('user/profile/password', [UserController::class, 'showPasswordForm'])->name('user.profile.password');
     Route::put('user/profile/password', [UserController::class, 'updatePassword'])->name('user.profile.password.update');
 });
+
+Route::get('/language/{locale}', function (string $locale) {
+    if (in_array($locale, ['en', 'de'])) {
+        Session::put('locale', $locale);
+    }
+
+    return back();
+})->name('language.switch');

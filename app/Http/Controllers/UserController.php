@@ -17,14 +17,13 @@ class UserController extends Controller
 
     public function updateProfile(Request $request)
     {
-        // Handle profile update logic here
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,'.Auth::user()->id,
         ]);
         Auth::user()->update($validated);
 
-        return redirect()->route('user.profile')->with('success', 'Profile updated successfully');
+        return redirect()->route('user.profile')->with('success', __('Profile updated successfully'));
     }
 
     public function showPasswordForm()
@@ -45,6 +44,6 @@ class UserController extends Controller
             'password' => $validated['new_password'],
         ]);
 
-        return redirect()->route('user.profile.password')->with('success', 'Password updated successfully');
+        return redirect()->route('user.profile.password')->with('success', __('Password updated successfully'));
     }
 }

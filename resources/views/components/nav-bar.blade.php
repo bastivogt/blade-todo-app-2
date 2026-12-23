@@ -30,15 +30,33 @@
     </script>
     <ul class="menu menu-horizontal px-1">
         @guest
-            <li><a href="{{ route('login.form') }}">Login</a></li>    
+            <li><a href="{{ route('login.form') }}">{{ __('Login') }}</a></li>    
         @endguest
         @auth
-            <li><a href="{{ route('user.profile') }}">Hello, {{ auth()->user()->name }}!</a></li>
+            <li><a href="{{ route('user.profile') }}">{{ __('Hello') }}, {{ auth()->user()->name }}!</a></li>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <li><button type="submit" class="">Logout</button></li>
+                <li><button type="submit" class="">{{ __('Logout') }}</button></li>
             </form>
-        @endauth  
+        @endauth 
+        <li>
+          <details>
+            <summary>{{ __('Language') }}</summary>
+            <ul class="bg-base-200 rounded-t-none p-2">
+              <li>
+                <a href="{{ route('language.switch', 'en') }}" class="{{ app()->getLocale() === 'en' ? 'font-bold' : '' }}">
+                  {{ __('English') }}
+                </a>
+              </li>
+              <li>
+                <a href="{{ route('language.switch', 'de') }}" class="{{ app()->getLocale() === 'de' ? 'font-bold' : '' }}">
+                  {{ __('German') }}
+                </a>
+              </li>
+            </ul>
+          </details>
+        </li> 
+
     </ul>
   </div>
 </div>

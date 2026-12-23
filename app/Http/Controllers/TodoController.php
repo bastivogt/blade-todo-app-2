@@ -32,9 +32,8 @@ class TodoController extends Controller
     public function store(StoreTodoRequest $request)
     {
         Auth::user()->todos()->create($request->validated());
-        return redirect()->route('todos.index')->with('success', 'Todo created successfully.')->withInput($request->validated());
+        return redirect()->route('todos.index')->with('success', __('Todo created successfully.'))->withInput($request->validated());
     }
-
     /**
      * Display the specified resource.
      */
@@ -57,7 +56,7 @@ class TodoController extends Controller
     public function update(UpdateTodoRequest $request, Todo $todo)
     {
         $todo->update($request->validated());
-        return redirect()->route('todos.index')->with('success', 'Todo updated successfully.');
+        return redirect()->route('todos.index')->with('success', __('Todo updated successfully.'));
     }
 
     /**
@@ -66,13 +65,13 @@ class TodoController extends Controller
     public function destroy(Todo $todo)
     {
         $todo->delete();
-        return redirect()->route('todos.index')->with('success', 'Todo deleted successfully.');
+        return redirect()->route('todos.index')->with('success', __('Todo deleted successfully.'));
     }
 
 
     public function toggleCompleted(Todo $todo)
     {
         Auth::user()->todos()->where('id', $todo->id)->update(['completed' => !$todo->completed]);
-        return back()->with('success', 'Todo status updated successfully.');
+        return back()->with('success', __('Todo status updated successfully.'));
     }
 }

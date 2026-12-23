@@ -29,12 +29,12 @@ class AuthController extends Controller
 
         if (Auth::attempt($validated)) {
             $request->session()->regenerate();
-            return redirect()->intended(route('todos.index'))->with('success', 'Logged in successfully.');
+            return redirect()->intended(route('todos.index'))->with('success', __('Logged in successfully.'));
         }
 
         return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
-        ])->onlyInput('email')->with('error', 'Login failed.');
+            'email' => __('The provided credentials do not match our records.'),
+        ])->onlyInput('email')->with('error', __('Login failed.'));
     }
 
     public function register(Request $request)
@@ -51,7 +51,7 @@ class AuthController extends Controller
             'password' => bcrypt($validated['password']),
         ]);
 
-        return redirect()->route('login.form')->with('success', 'Registered successfully.');
+        return redirect()->route('login.form')->with('success', __('Registered successfully.'));
 
         //Auth::login($user);
         //return redirect()->route('todos.index')->with('success', 'Registered successfully.');
@@ -62,6 +62,6 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('login.form')->with('success', 'Logged out successfully.');
+        return redirect()->route('login.form')->with('success', __('Logged out successfully.'));
     }
 }

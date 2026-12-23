@@ -1,14 +1,14 @@
 <x-layouts.base-layout>
     <x-slot:title>
-        Todos
+        {{ __('Todos') }}
     </x-slot:title>
     
     
-    <a class="btn btn-primary btn-xl mb-16" href="{{ route('todos.create') }}">Create New Todo</a>
+    <a class="btn btn-primary btn-xl mb-16" href="{{ route('todos.create') }}">{{ __('Create New Todo') }}</a>
     
-    <h1>Todos</h1>
+    <h1>{{ __('Todos') }}</h1>
     @if($todos->isEmpty())
-        <p>No todos found.</p>
+        <p>{{ __('No todos found.') }}</p>
     @else
         <ul>
             @foreach($todos as $todo)
