@@ -164,3 +164,25 @@ Füge die Links zum Wechseln der Sprache in dein Blade-Layout ein:
   1. `php artisan lang:add es` ausführen.
   2. `php artisan translatable:export es` ausführen und `lang/es.json` übersetzen.
   3. `'es'` in der Route (`routes/web.php`) ergänzen und einen Link im Layout hinzufügen.
+
+---
+
+## Troubleshooting: Wenn Validation-Meldungen nicht übersetzt werden
+
+Falls die eigenen Texte wechseln, aber Fehlermeldungen bei Formularen auf Englisch bleiben, liegt es meist an einem dieser drei Punkte:
+
+1. **Cache leeren & Sprachdateien aktualisieren:**
+   ```bash
+   php artisan optimize:clear
+   php artisan lang:update
+   ```
+   *(Prüfe auch, ob wirklich die Datei `lang/de/validation.php` existiert.)*
+
+2. **Eigene Meldungen im Controller / FormRequest prüfen:**
+   Wenn in `$request->validate([...], [...])` ein zweites Array mit eigenen Fehlermeldungen angegeben wurde, überschreibt dieses die deutsche `validation.php`. Entweder diese Texte ebenfalls in `__('...')` verpacken oder das zweite Array entfernen, damit Laravel die Standardübersetzungen nutzt.
+
+3. **Schneller Debug-Test in Blade:**
+   Zum Prüfen, ob Sprache und Datei geladen werden, kurz in die View einfügen:
+   ```blade
+   Aktuelle Sprache: {{ app()->getLocale() }} | Test: {{ __('validation.required') }}
+   ```
