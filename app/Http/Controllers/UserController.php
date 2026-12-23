@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
@@ -14,6 +15,12 @@ class UserController extends Controller
     public function updateProfile(Request $request)
     {
         // Handle profile update logic here
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,' . Auth::user()->id,
+        ]);
+        Auth::user()->update($validated);
+        return redirect()->route('user.profile')->with('success', 'Profile updated successfully');
     }
 
 
