@@ -11,7 +11,7 @@
             <li><a href="{{ route('login.form') }}">Login</a></li>    
         @endguest
         @auth
-            <li><a href="#">Hello, {{ auth()->user()->name }}!</a></li>
+            <li><a href="{{ route('user.profile') }}">Hello, {{ auth()->user()->name }}!</a></li>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <li><button type="submit" class="">Logout</button></li>

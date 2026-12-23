@@ -17,7 +17,7 @@ class UserController extends Controller
     }
 
 
-    public function showEditPasswordForm()
+    public function showPasswordForm()
     {
         return view('user.edit-password');
     }

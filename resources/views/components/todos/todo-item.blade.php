@@ -18,6 +18,7 @@
         @if($showDescription)
             <p class="mb-4">{{ $todo->shortDescription($descriptionLimit) }}</p>
         @endif
+        
 
         <div class="justify-end card-actions">
             <a class="btn btn-secondary" href="{{ route('todos.show', $todo) }}">View</a>

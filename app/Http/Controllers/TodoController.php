@@ -48,7 +48,7 @@ class TodoController extends Controller
      */
     public function edit(Todo $todo)
     {
-        return view('todos.update', compact('todo'));
+        return view('todos.edit', compact('todo'));
     }
 
     /**

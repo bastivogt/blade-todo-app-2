@@ -15,6 +15,12 @@
         </div>
 
         <p class="mb-4">{!! nl2br(e($todo->description)) !!}</p>
+        <div class="divider"></div>
+        <div class="mb-4 text-sm">
+            <p><strong>Created At:</strong> {{ $todo->created_at }}</p>
+            <p><strong>Updated At:</strong> {{ $todo->updated_at }}</p>
+        </div>
+        
 
 
         <div class="justify-end card-actions">
